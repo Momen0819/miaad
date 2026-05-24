@@ -1,0 +1,24 @@
+<svg width="220" height="64" viewBox="0 0 220 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ميعاد Miaad">
+  <defs>
+    <linearGradient id="miaadTeal" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mark: rounded tile -->
+  <rect x="8" y="8" width="48" height="48" rx="14" fill="url(#miaadTeal)"/>
+
+  <!-- Clock ring -->
+  <circle cx="30" cy="29" r="12" stroke="#FFFFFF" stroke-width="2.6" fill="none"/>
+  <!-- Clock hands -->
+  <path d="M30 22V29L35 33" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Amber confirmation badge -->
+  <circle cx="44" cy="44" r="9" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.4"/>
+  <path d="M40.5 44.2L43 46.6L47.6 41.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Wordmark -->
+  <text x="70" y="34" font-family="Tajawal, Cairo, 'Segoe UI', sans-serif" font-size="26" font-weight="800" fill="#0F172A">ميعاد</text>
+  <text x="70" y="50" font-family="Tajawal, 'Segoe UI', sans-serif" font-size="12" font-weight="600" letter-spacing="3" fill="#0D9488">MIAAD</text>
+</svg>

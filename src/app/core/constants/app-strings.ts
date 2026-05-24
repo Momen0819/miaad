@@ -1,0 +1,256 @@
+import { AppointmentStatus } from '../models';
+
+// ============================================================================
+//  Central Arabic string catalogue (i18n-ready).
+//  Templates reference these keys instead of hardcoding text, so the product
+//  could be translated by swapping this single object.
+// ============================================================================
+export const AR = {
+  common: {
+    save: 'حفظ',
+    cancel: 'إلغاء',
+    add: 'إضافة',
+    edit: 'تعديل',
+    delete: 'حذف',
+    confirm: 'تأكيد',
+    search: 'بحث',
+    loading: 'جارٍ التحميل…',
+    saving: 'جارٍ الحفظ…',
+    empty: 'لا توجد بيانات لعرضها',
+    actions: 'إجراءات',
+    close: 'إغلاق',
+    egp: 'ج.م',
+    minutes: 'دقيقة',
+    all: 'الكل',
+    yes: 'نعم',
+    no: 'لا',
+  },
+  nav: {
+    dashboard: 'لوحة التحكم',
+    appointments: 'المواعيد',
+    calendar: 'الأجندة',
+    services: 'الخدمات',
+    customers: 'العملاء',
+    settings: 'الإعدادات',
+    logout: 'تسجيل الخروج',
+    backToSite: 'العودة للموقع',
+  },
+  auth: {
+    loginTitle: 'تسجيل الدخول إلى حسابك',
+    loginSubtitle: 'أهلًا بعودتك! أدِر حجوزاتك من مكان واحد.',
+    registerTitle: 'أنشئ حساب نشاطك مجانًا',
+    registerSubtitle: 'ابدأ في تنظيم مواعيدك خلال دقائق — بدون بطاقة ائتمان.',
+    fullName: 'الاسم بالكامل',
+    businessName: 'اسم النشاط',
+    email: 'البريد الإلكتروني',
+    password: 'كلمة المرور',
+    login: 'دخول',
+    register: 'إنشاء الحساب',
+    noAccount: 'ليس لديك حساب؟',
+    haveAccount: 'لديك حساب بالفعل؟',
+    createOne: 'أنشئ حسابًا',
+    signIn: 'سجّل الدخول',
+    demoHint: 'للتجربة: استخدم أي بريد وكلمة مرور.',
+    required: 'هذا الحقل مطلوب',
+    invalidEmail: 'صيغة البريد غير صحيحة',
+    shortPassword: 'كلمة المرور يجب ألا تقل عن ٦ أحرف',
+  },
+  landing: {
+    navFeatures: 'المميزات',
+    navHowItWorks: 'كيف يعمل',
+    navPricing: 'الأسعار',
+    navLogin: 'دخول',
+    navStart: 'ابدأ مجانًا',
+    heroBadge: 'نظام حجوزات عربي ١٠٠٪',
+    heroTitle: 'وداعًا لفوضى الحجوزات الورقية',
+    heroSubtitle:
+      'ميعاد ينظّم مواعيد عملائك، ويذكّرهم تلقائيًا عبر واتساب، ويقلّل الغياب — كل ذلك من لوحة تحكم عربية بسيطة على هاتفك.',
+    heroCtaPrimary: 'جرّب ميعاد مجانًا',
+    heroCtaSecondary: 'شاهد كيف يعمل',
+    heroNote: 'بدون بطاقة ائتمان • الإعداد في أقل من ٥ دقائق',
+    trustedBy: 'يثق به أصحاب الأنشطة الخدمية في مصر',
+    featuresTitle: 'كل ما يحتاجه نشاطك لإدارة المواعيد',
+    featuresSubtitle: 'أدوات بسيطة تحل مشاكل حقيقية تواجهها كل يوم.',
+    howTitle: 'ابدأ في ٣ خطوات بسيطة',
+    howSubtitle: 'من التسجيل إلى أول حجز في أقل من خمس دقائق.',
+    pricingTitle: 'أسعار واضحة بالجنيه المصري',
+    pricingSubtitle: 'بدون رسوم مخفية ولا أسعار بالدولار. ابدأ مجانًا وطوّر باقتك متى شئت.',
+    perMonth: '/ شهريًا',
+    free: 'مجانًا',
+    choosePlan: 'اختر الباقة',
+    startFree: 'ابدأ مجانًا',
+    popular: 'الأكثر شيوعًا',
+    ctaTitle: 'جاهز تنظّم مواعيدك؟',
+    ctaSubtitle: 'انضم لأصحاب الأنشطة الذين قلّلوا الغياب وزادوا حجوزاتهم مع ميعاد.',
+    ctaButton: 'أنشئ حسابك المجاني الآن',
+    footerRights: 'جميع الحقوق محفوظة',
+    footerTagline: 'نظام حجوزات المواعيد للأنشطة الخدمية في مصر.',
+  },
+  dashboard: {
+    welcome: 'أهلًا',
+    subtitle: 'إليك ملخص نشاطك اليوم.',
+    todayAppointments: 'مواعيد اليوم',
+    weekRevenue: 'إيرادات الأسبوع',
+    noShowRate: 'نسبة الغياب',
+    newCustomers: 'عملاء جدد',
+    weeklyBookings: 'حجوزات الأسبوع',
+    upcoming: 'المواعيد القادمة',
+    viewAll: 'عرض الكل',
+    quickAdd: 'حجز جديد',
+    noUpcoming: 'لا توجد مواعيد قادمة',
+  },
+  appointments: {
+    title: 'المواعيد',
+    subtitle: 'تابع جميع حجوزاتك وأدِرها من مكان واحد.',
+    newAppointment: 'حجز جديد',
+    editAppointment: 'تعديل الحجز',
+    customer: 'العميل',
+    phone: 'رقم الهاتف',
+    service: 'الخدمة',
+    staff: 'الموظف',
+    dateTime: 'التاريخ والوقت',
+    date: 'التاريخ',
+    time: 'الوقت',
+    status: 'الحالة',
+    notes: 'ملاحظات',
+    price: 'السعر',
+    reminder: 'تذكير واتساب',
+    sendReminder: 'إرسال تذكير',
+    reminderSent: 'تم الإرسال',
+    searchPlaceholder: 'ابحث باسم العميل أو رقم الهاتف…',
+    filterStatus: 'تصفية بالحالة',
+    deleteConfirm: 'هل أنت متأكد من حذف هذا الحجز؟',
+    noResults: 'لا توجد مواعيد مطابقة',
+    addFirst: 'أضف أول حجز لك',
+  },
+  calendar: {
+    title: 'الأجندة اليومية',
+    subtitle: 'استعرض مواعيد اليوم على مدار ساعات العمل.',
+    today: 'اليوم',
+    prev: 'السابق',
+    next: 'التالي',
+    noBookings: 'لا توجد حجوزات في هذا اليوم',
+  },
+  services: {
+    title: 'الخدمات',
+    subtitle: 'أدِر قائمة الخدمات التي يقدمها نشاطك وأسعارها.',
+    newService: 'خدمة جديدة',
+    editService: 'تعديل الخدمة',
+    name: 'اسم الخدمة',
+    duration: 'المدة (دقيقة)',
+    price: 'السعر (ج.م)',
+    color: 'اللون',
+    active: 'مفعّلة',
+    inactive: 'متوقفة',
+    deleteConfirm: 'هل تريد حذف هذه الخدمة؟',
+    addFirst: 'أضف أول خدمة',
+  },
+  customers: {
+    title: 'العملاء',
+    subtitle: 'قاعدة عملائك وسجل زياراتهم.',
+    newCustomer: 'عميل جديد',
+    name: 'الاسم',
+    phone: 'رقم الهاتف',
+    visits: 'الزيارات',
+    totalSpent: 'إجمالي الإنفاق',
+    since: 'عميل منذ',
+    notes: 'ملاحظات',
+    searchPlaceholder: 'ابحث عن عميل…',
+    addFirst: 'أضف أول عميل',
+  },
+  settings: {
+    title: 'الإعدادات',
+    subtitle: 'بيانات نشاطك وتفضيلات النظام.',
+    businessInfo: 'بيانات النشاط',
+    businessName: 'اسم النشاط',
+    category: 'النشاط',
+    phone: 'رقم الهاتف',
+    address: 'العنوان',
+    reminders: 'تذكيرات واتساب',
+    enableReminders: 'تفعيل تذكير العملاء تلقائيًا',
+    reminderTiming: 'إرسال التذكير قبل الموعد بـ (ساعة)',
+    workingHours: 'مواعيد العمل',
+    open: 'مفتوح',
+    closed: 'مغلق',
+    from: 'من',
+    to: 'إلى',
+    plan: 'الباقة الحالية',
+    currentPlan: 'أنت مشترك حاليًا في الباقة',
+    upgrade: 'ترقية الباقة',
+    saved: 'تم حفظ التغييرات بنجاح',
+  },
+  notFound: {
+    title: 'الصفحة غير موجودة',
+    subtitle: 'عذرًا، الصفحة التي تبحث عنها غير متاحة.',
+    back: 'العودة للرئيسية',
+  },
+} as const;
+
+// Status labels + tailwind chip styles.
+export const STATUS_LABELS: Record<AppointmentStatus, string> = {
+  confirmed: 'مؤكد',
+  pending: 'قيد الانتظار',
+  completed: 'مكتمل',
+  cancelled: 'ملغي',
+};
+
+export const STATUS_STYLES: Record<AppointmentStatus, string> = {
+  confirmed: 'bg-brand-50 text-brand-700',
+  pending: 'bg-accent-400/15 text-accent-600',
+  completed: 'bg-ink-100 text-ink-600',
+  cancelled: 'bg-red-50 text-red-600',
+};
+
+export const STATUS_DOT: Record<AppointmentStatus, string> = {
+  confirmed: 'bg-brand-500',
+  pending: 'bg-accent-500',
+  completed: 'bg-ink-400',
+  cancelled: 'bg-red-500',
+};
+
+// Sidebar navigation items. Icons are heroicons-style SVG path data.
+export interface NavItem {
+  label: string;
+  path: string;
+  icon: string;
+}
+
+export const NAV_ITEMS: NavItem[] = [
+  {
+    label: AR.nav.dashboard,
+    path: '/app/dashboard',
+    icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6',
+  },
+  {
+    label: AR.nav.appointments,
+    path: '/app/appointments',
+    icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
+  },
+  {
+    label: AR.nav.calendar,
+    path: '/app/calendar',
+    icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+  },
+  {
+    label: AR.nav.services,
+    path: '/app/services',
+    icon: 'M7 7h.01M7 3h5a1.99 1.99 0 011.41.59l7 7a2 2 0 010 2.82l-5.59 5.59a2 2 0 01-2.82 0l-7-7A2 2 0 013 9V4a1 1 0 011-1z',
+  },
+  {
+    label: AR.nav.customers,
+    path: '/app/customers',
+    icon: 'M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1a4 4 0 10-4-4 4 4 0 004 4zm6-1a3 3 0 100-6 3 3 0 000 6z',
+  },
+  {
+    label: AR.nav.settings,
+    path: '/app/settings',
+    icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM15 12a3 3 0 11-6 0 3 3 0 016 0z',
+  },
+];
+
+export const APPOINTMENT_STATUSES: AppointmentStatus[] = [
+  'confirmed',
+  'pending',
+  'completed',
+  'cancelled',
+];
