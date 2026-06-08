@@ -1,7 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { BRAND } from '../../core/constants/app-config';
 
-/** Formats a number as Egyptian Pounds using Arabic locale digits. */
+/** Formats a number as Libyan Pounds using Arabic locale digits. */
 @Pipe({ name: 'egp' })
 export class EgpPipe implements PipeTransform {
   private readonly formatter = new Intl.NumberFormat('ar-EG');

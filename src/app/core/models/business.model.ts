@@ -23,7 +23,7 @@ export type PlanId = 'free' | 'basic' | 'pro';
 export interface SubscriptionPlan {
   id: PlanId;
   name: string;
-  /** Monthly price in EGP. 0 = free. */
+  /** Monthly price in LYD. 0 = free. */
   pricePerMonth: number;
   tagline: string;
   features: string[];

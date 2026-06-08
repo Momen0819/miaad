@@ -7,7 +7,7 @@ export interface Customer {
   /** ISO date string of the customer's first visit. */
   createdAt: string;
   visits: number;
-  /** Total amount the customer has spent, in EGP. */
+  /** Total amount the customer has spent, in LYD. */
   totalSpent: number;
   notes?: string;
 }

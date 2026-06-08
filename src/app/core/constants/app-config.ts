@@ -7,10 +7,10 @@ export const BRAND = {
   nameEn: 'Miaad',
   tagline: 'حجوزات أبسط، عملاء أوفى',
   description:
-    'نظام عربي بالكامل لإدارة حجوزات المواعيد وتذكير العملاء تلقائيًا عبر واتساب — مصمم للصالونات والعيادات ومراكز الخدمات في مصر.',
+    'نظام عربي بالكامل لإدارة حجوزات المواعيد وتذكير العملاء تلقائيًا عبر واتساب — مصمم للصالونات والعيادات ومراكز الخدمات في ليبيا.',
   email: 'hello@miaad.app',
   phone: '01000000000',
-  currency: 'ج.م',
+  currency: 'د.ل',
   colors: {
     brand: '#0D9488',
     accent: '#F59E0B',
@@ -18,7 +18,7 @@ export const BRAND = {
   },
 } as const;
 
-// Subscription tiers, priced in EGP to avoid the FX premium of USD-billed tools.
+// Subscription tiers, priced in LYD to avoid the FX premium of USD-billed tools.
 export const PRICING_PLANS: SubscriptionPlan[] = [
   {
     id: 'free',

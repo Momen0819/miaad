@@ -5,7 +5,7 @@ export interface ServiceItem {
   name: string;
   /** Duration in minutes. */
   durationMinutes: number;
-  /** Price in Egyptian Pounds (EGP). */
+  /** Price in Libyan Pounds (LYD). */
   price: number;
   /** Tailwind-friendly hex color used to tint the service in calendars/lists. */
   color: string;

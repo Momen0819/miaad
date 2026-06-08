@@ -59,7 +59,7 @@ export class MockApiService {
     name: 'صالون لمسة جمال',
     category: 'صالون تجميل وحلاقة',
     phone: '01000000000',
-    address: 'شارع التحرير، وسط البلد، القاهرة',
+    address: 'شارع التحرير، وسط البلد، طرابلس',
     whatsappReminders: true,
     reminderHoursBefore: 24,
     workingHours: [
